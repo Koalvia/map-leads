@@ -52,6 +52,8 @@ EOF
 
 ### 3. Start All Services
 
+Make sure Docker is running (Docker Desktop started or the Docker daemon active) before you run the compose command.
+
 ```bash
 # From the root directory
 docker-compose up -d
