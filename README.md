@@ -208,6 +208,18 @@ docker-compose exec db psql -U postgres -d map_leads_db -c '\dt'
 curl http://localhost:8000/api/v1/health
 ```
 
+### Running the tests
+
+```bash
+cd backend
+pip install -r requirements.txt   # Python 3.12
+TESTING=1 DATABASE_URL=sqlite:///./test.db SECRET_KEY=test-secret python -m pytest tests/ -v --tb=short
+```
+
+This is the same command CI runs. The tests run against a local SQLite file (`test.db`), so no Postgres, Redis or Docker is needed. To run a single file, replace `tests/` with its path, e.g. `tests/test_lead_notes.py`. `python run_tests.py` is a shortcut that sets the same variables.
+
+The frontend has no automated tests yet; CI checks it with `pnpm lint` and `pnpm build`.
+
 ### Stop Services
 
 ```bash
