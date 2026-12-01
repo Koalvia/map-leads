@@ -220,6 +220,26 @@ This is the same command CI runs. The tests run against a local SQLite file (`te
 
 The frontend has no automated tests yet; CI checks it with `pnpm lint` and `pnpm build`.
 
+### Linting
+
+Backend (config: `backend/ruff.toml`):
+
+```bash
+cd backend
+pip install -r requirements.txt   # installs ruff
+ruff check .                      # add --fix to auto-fix issues
+```
+
+Frontend (runs ESLint with `frontend/eslint.config.mjs`):
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm lint
+```
+
+These are the same lint commands CI runs.
+
 ### Stop Services
 
 ```bash
