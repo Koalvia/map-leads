@@ -240,6 +240,36 @@ pnpm lint
 
 These are the same lint commands CI runs.
 
+### Database migrations
+
+Alembic is configured in `backend/alembic.ini`, with revisions in `backend/alembic/versions/`. Run the commands in the `api` container (where `./backend` is mounted at `/app`) or from `backend/`.
+
+`DATABASE_URL` must be set: `backend/alembic/env.py` raises an error without it. In Docker it comes from `backend/.env` through `env_file`.
+
+Apply migrations:
+
+```bash
+# In Docker
+docker-compose exec api alembic upgrade head
+
+# Locally, from backend/ with DATABASE_URL set
+alembic upgrade head
+```
+
+The `api` service also applies them on startup: `docker-compose.yml` sets `RUN_MIGRATIONS=1`, and `backend/entrypoint.sh` then runs `alembic upgrade head`. To check the applied revision, run `docker-compose exec api alembic current`. To start from scratch, see [Reset the Local Database](#reset-the-local-database).
+
+Create a migration after changing a model:
+
+```bash
+# In Docker
+docker-compose exec api alembic revision --autogenerate -m "describe the change"
+
+# Locally, from backend/ with DATABASE_URL set
+alembic revision --autogenerate -m "describe the change"
+```
+
+The new file appears in `backend/alembic/versions/` (thanks to the bind mount). Review the generated migration before committing it. New model modules must be imported in `backend/alembic/env.py` (it imports each domain's `models` explicitly) so autogenerate detects them.
+
 ### Stop Services
 
 ```bash
