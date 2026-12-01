@@ -270,7 +270,6 @@ alembic revision --autogenerate -m "describe the change"
 
 The new file appears in `backend/alembic/versions/` (thanks to the bind mount). Review the generated migration before committing it. New model modules must be imported in `backend/alembic/env.py` (it imports each domain's `models` explicitly) so autogenerate detects them.
 
-
 ### Stop Services
 
 ```bash
