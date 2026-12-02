@@ -59,6 +59,11 @@ interface LeadsTableProps {
 // Sentinel for the status <Select>, since Radix forbids an empty item value.
 const ALL_STATUSES = "all"
 
+// Tint for the even columns (Address, Website, Status). Needs a `group` on the
+// parent row: a cell background hides the row's own `hover:bg-muted/50`, so the
+// shaded cells get a stronger hover tint instead.
+const SHADED_COLUMN = "bg-muted/40 group-hover:bg-muted/70"
+
 function formatDate(iso: string) {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return ""
@@ -290,13 +295,19 @@ export function LeadsTable({ projectId }: LeadsTableProps) {
         <div className="rounded-lg border">
           <Table>
             <TableHeader>
-              <TableRow>
+              <TableRow className="group">
                 <TableHead>{t("columns.name")}</TableHead>
-                <TableHead>{t("columns.address")}</TableHead>
+                <TableHead className={SHADED_COLUMN}>
+                  {t("columns.address")}
+                </TableHead>
                 <TableHead>{t("columns.phone")}</TableHead>
-                <TableHead>{t("columns.website")}</TableHead>
+                <TableHead className={SHADED_COLUMN}>
+                  {t("columns.website")}
+                </TableHead>
                 <TableHead>{t("columns.category")}</TableHead>
-                <TableHead>{t("columns.status")}</TableHead>
+                <TableHead className={SHADED_COLUMN}>
+                  {t("columns.status")}
+                </TableHead>
                 <TableHead className="text-right">
                   {t("columns.dateSaved")}
                 </TableHead>
@@ -308,17 +319,20 @@ export function LeadsTable({ projectId }: LeadsTableProps) {
                 return (
                   <TableRow
                     key={lead.id}
-                    className="cursor-pointer"
+                    className="group cursor-pointer"
                     onClick={() => openLead(lead.id)}
                   >
                     <TableCell className="font-medium">{lead.name}</TableCell>
-                    <TableCell className="text-muted-foreground">
+                    <TableCell className={cn("text-muted-foreground", SHADED_COLUMN)}>
                       {lead.address ?? "—"}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
                       {lead.phone ?? "—"}
                     </TableCell>
-                    <TableCell className="max-w-[220px] truncate text-muted-foreground">
+                    <TableCell className={cn(
+                      "max-w-[220px] truncate text-muted-foreground",
+                      SHADED_COLUMN,
+                    )}>
                       {lead.website ? (
                         href ? (
                           <a
@@ -340,7 +354,7 @@ export function LeadsTable({ projectId }: LeadsTableProps) {
                     <TableCell className="text-muted-foreground">
                       {formatCategory(lead.category) ?? "—"}
                     </TableCell>
-                    <TableCell>
+                    <TableCell className={SHADED_COLUMN}>
                       <StatusBadge status={lead.status} />
                     </TableCell>
                     <TableCell className="text-right text-muted-foreground tabular-nums">
