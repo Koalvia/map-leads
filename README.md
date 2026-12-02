@@ -456,3 +456,7 @@ MIT License
 ---
 
 Happy coding! 🚀
+
+## 💬 Getting help
+
+If you have questions, please open a GitHub issue in this repository.
