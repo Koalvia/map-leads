@@ -1,4 +1,5 @@
 # MapLeads - Full Stack Application
+License: see the License section below.
 
 A SaaS platform for agencies to generate and manage local business leads from Google Maps, with FastAPI backend and Next.js frontend, fully containerized with Docker.
 
