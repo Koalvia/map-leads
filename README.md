@@ -458,6 +458,10 @@ MIT License
 
 Happy coding! 🚀
 
+## 🤝 Contributing
+
+Contributions are made through pull requests against `main`. Every pull request must pass CI and review before it is merged.
+
 ## 💬 Getting help
 
 If you have questions, please open a GitHub issue in this repository.
